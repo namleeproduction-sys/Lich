@@ -90,10 +90,9 @@ fun AppUpdateCard(
         }
     }
 
-    Card(
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 26.dp,
+        elevation = 12.dp,
         modifier = modifier
             .fillMaxWidth()
             .testTag("app_update_card"),
@@ -210,15 +209,16 @@ fun AppUpdateCard(
                 },
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
+                colors = spatialGlassTextFieldColors(),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("update_source_input"),
             )
 
             // Auto-check toggle
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+            SpatialGlassInsetBox(
+                cornerRadius = 16.dp,
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
                     modifier = Modifier
@@ -361,9 +361,10 @@ fun AppUpdateCard(
             }
 
             AnimatedVisibility(visible = showGuide) {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.42f),
+                SpatialGlassInsetBox(
+                    cornerRadius = 16.dp,
+                    tint = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(
                         modifier = Modifier.padding(12.dp),
@@ -511,6 +512,9 @@ fun AppUpdateAvailableDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 12.dp,
+        shape = RoundedCornerShape(28.dp),
         icon = {
             Icon(
                 imageVector = Icons.Rounded.SystemUpdate,

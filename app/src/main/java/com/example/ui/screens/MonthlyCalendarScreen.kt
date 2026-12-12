@@ -73,7 +73,14 @@ import com.example.model.MonthGridCell
 import com.example.model.SolarDate
 import com.example.notes.CalendarNote
 import com.example.notes.toDateKey
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import com.example.ui.components.MonthYearJumpDialog
+import com.example.ui.components.SpatialBannerGlassPill
+import com.example.ui.components.SpatialGlassCard
+import com.example.ui.components.SpatialGlassIconContainer
+import com.example.ui.components.SpatialGlassInsetBox
+import com.example.ui.components.SpatialGlassPill
 import com.example.ui.components.ZodiacAnimatedBackdrop
 import com.example.ui.components.ZodiacThemeRegistry
 import com.example.ui.theme.LocalAdaptiveMetrics
@@ -177,9 +184,9 @@ fun MonthlyCalendarScreen(
                 Row(
                     modifier = Modifier.weight(1f),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    IconButton(
+                    SpatialGlassIconContainer(
                         onClick = {
                             coroutineScope.launch {
                                 pagerState.animateScrollToPage(pagerState.currentPage - 1)
@@ -195,20 +202,18 @@ fun MonthlyCalendarScreen(
                         )
                     }
 
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, LocalCalendarColors.current.cardBorder),
+                    SpatialGlassPill(
+                        cornerRadius = 22.dp,
+                        elevation = 8.dp,
+                        onClick = { showMonthYearDialog = true },
                         modifier = Modifier
                             .weight(1f, fill = false)
-                            .clip(RoundedCornerShape(20.dp))
-                            .clickable { showMonthYearDialog = true }
                             .testTag("monthly_header_picker"),
                     ) {
                         Row(
                             modifier = Modifier.padding(
                                 horizontal = if (metrics.compactTodayButton) 10.dp else 14.dp,
-                                vertical = 9.dp,
+                                vertical = 10.dp,
                             ),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -230,7 +235,7 @@ fun MonthlyCalendarScreen(
                         }
                     }
 
-                    IconButton(
+                    SpatialGlassIconContainer(
                         onClick = {
                             coroutineScope.launch {
                                 pagerState.animateScrollToPage(pagerState.currentPage + 1)
@@ -392,10 +397,9 @@ private fun MonthlyGridCard(
         if (monthBannerInfo.lunarDate.isLeap) "Tháng $base (Nhuận) ÂL" else "Tháng $base ÂL"
     }
 
-    Card(
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 26.dp,
+        elevation = 12.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -425,10 +429,9 @@ private fun MonthlyGridCard(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = Color.Black.copy(alpha = 0.36f),
-                            border = BorderStroke(1.dp, ext.gold.copy(alpha = 0.65f)),
+                        SpatialBannerGlassPill(
+                            containerColor = Color.Black.copy(alpha = 0.34f),
+                            borderColor = ext.gold.copy(alpha = 0.72f),
                         ) {
                             Text(
                                 text = "THÁNG $visibleMonth • $visibleYear",
@@ -437,21 +440,21 @@ private fun MonthlyGridCard(
                                 color = Color.White,
                                 maxLines = 1,
                                 softWrap = false,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                             )
                         }
 
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = Color.Black.copy(alpha = 0.36f),
+                        SpatialBannerGlassPill(
+                            containerColor = Color.Black.copy(alpha = 0.34f),
+                            borderColor = Color.White.copy(alpha = 0.38f),
                         ) {
                             Text(
                                 text = "$lunarMonthLabel • Hành ${zodiacSpec.elementName}",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Color.White.copy(alpha = 0.94f),
+                                color = Color.White.copy(alpha = 0.96f),
                                 maxLines = 1,
                                 softWrap = false,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                             )
                         }
                     }
@@ -576,10 +579,26 @@ private fun MonthDayCell(
     val isSpecialLunar = cell.lunarDate.isMung1 || cell.lunarDate.isRam
     val isRedSolar = cell.solarDate.isSunday || cell.hasPublicHoliday
 
-    val backgroundColor = when {
-        cell.isToday -> MaterialTheme.colorScheme.primary
-        cell.isSelected -> MaterialTheme.colorScheme.primaryContainer
-        else -> MaterialTheme.colorScheme.surface
+    val cellShape = RoundedCornerShape(13.dp)
+    val cellBrush = when {
+        cell.isToday -> Brush.verticalGradient(
+            listOf(
+                MaterialTheme.colorScheme.primary,
+                MaterialTheme.colorScheme.primary.copy(alpha = 0.82f),
+            ),
+        )
+        cell.isSelected -> Brush.verticalGradient(
+            listOf(
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f),
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+            ),
+        )
+        else -> Brush.verticalGradient(
+            listOf(
+                ext.glassInsetBg,
+                ext.glassInsetBg.copy(alpha = ext.glassInsetBg.alpha * 0.55f),
+            ),
+        )
     }
 
     val solarTextColor = when {
@@ -589,7 +608,7 @@ private fun MonthDayCell(
     }
 
     val lunarTextColor = when {
-        cell.isToday -> MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
+        cell.isToday -> MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.92f)
         isSpecialLunar -> ext.weekendRed
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
@@ -597,19 +616,29 @@ private fun MonthDayCell(
     Box(
         modifier = modifier
             .aspectRatio(metrics.monthCellAspectRatio)
-            .alpha(if (cell.isCurrentMonth) 1f else 0.36f)
-            .clip(RoundedCornerShape(12.dp))
-            .background(backgroundColor)
+            .alpha(if (cell.isCurrentMonth) 1f else 0.34f)
             .then(
-                if (cell.isSelected && !cell.isToday) {
-                    Modifier.border(
-                        width = 1.5.dp,
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = RoundedCornerShape(12.dp),
+                if (cell.isToday) {
+                    Modifier.shadow(
+                        elevation = 6.dp,
+                        shape = cellShape,
+                        spotColor = MaterialTheme.colorScheme.primary,
+                        ambientColor = MaterialTheme.colorScheme.primary,
                     )
                 } else {
                     Modifier
                 }
+            )
+            .clip(cellShape)
+            .background(brush = cellBrush, shape = cellShape)
+            .border(
+                width = if (cell.isSelected || cell.isToday) 1.3.dp else 0.8.dp,
+                color = when {
+                    cell.isToday -> Color.White.copy(alpha = 0.55f)
+                    cell.isSelected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
+                    else -> ext.glassBorderTopLeft.copy(alpha = if (ext.isDark) 0.16f else 0.55f)
+                },
+                shape = cellShape,
             )
             .clickable(onClick = onClick)
             .padding(vertical = 3.dp, horizontal = 2.dp),
@@ -714,10 +743,9 @@ private fun SelectedDaySummaryCard(
     val ext = LocalCalendarColors.current
     val isHoangDao = dayInfo.dayGuidance.auspiciousType == DayAuspiciousType.HOANG_DAO
 
-    Card(
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 24.dp,
+        elevation = 10.dp,
         modifier = Modifier
             .fillMaxWidth()
             .testTag("monthly_selected_day_card"),
@@ -770,9 +798,10 @@ private fun SelectedDaySummaryCard(
             )
 
             if (dayInfo.holidays.isNotEmpty()) {
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                SpatialGlassInsetBox(
+                    cornerRadius = 15.dp,
+                    tint = MaterialTheme.colorScheme.primary,
+                    borderTint = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(
@@ -804,9 +833,10 @@ private fun SelectedDaySummaryCard(
             }
 
             if (dayNotes.isNotEmpty()) {
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = ext.jadeContainer.copy(alpha = 0.45f),
+                SpatialGlassInsetBox(
+                    cornerRadius = 15.dp,
+                    tint = ext.jade,
+                    borderTint = ext.jade.copy(alpha = 0.35f),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(

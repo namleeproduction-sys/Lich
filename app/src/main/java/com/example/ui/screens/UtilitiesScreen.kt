@@ -47,6 +47,7 @@ import com.example.model.CalendarDayInfo
 import com.example.model.DayAuspiciousType
 import com.example.model.SolarDate
 import com.example.ui.components.AppUpdateCard
+import com.example.ui.components.SpatialGlassCard
 import com.example.ui.components.ZodiacAnimatedBackdrop
 import com.example.ui.theme.DisplaySerifFontFamily
 import com.example.ui.theme.LocalAdaptiveMetrics
@@ -183,10 +184,9 @@ private fun HomeWidgetStudioCard(
     val ext = LocalCalendarColors.current
     val isHoangDao = todayInfo.dayGuidance.auspiciousType == DayAuspiciousType.HOANG_DAO
 
-    Card(
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 26.dp,
+        elevation = 12.dp,
         modifier = Modifier
             .fillMaxWidth()
             .testTag("widget_studio_card"),

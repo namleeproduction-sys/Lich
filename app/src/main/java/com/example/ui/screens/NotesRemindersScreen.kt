@@ -72,6 +72,9 @@ import com.example.notes.NoteCategory
 import com.example.notes.NoteFilter
 import com.example.notes.NotePriority
 import com.example.notes.NotesUiState
+import com.example.ui.components.SpatialGlassCard
+import com.example.ui.components.SpatialGlassInsetBox
+import com.example.ui.components.spatialGlassTextFieldColors
 import com.example.ui.theme.LocalAdaptiveMetrics
 import com.example.ui.theme.LocalCalendarColors
 
@@ -98,11 +101,9 @@ fun NotesAuthGateScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Card(
-                shape = RoundedCornerShape(26.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, ext.cardBorder),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            SpatialGlassCard(
+                cornerRadius = 28.dp,
+                elevation = 14.dp,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(
@@ -458,7 +459,8 @@ private fun NotesHeaderSection(
                 }
             },
             singleLine = true,
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(18.dp),
+            colors = spatialGlassTextFieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag("notes_search_input"),
@@ -511,14 +513,16 @@ private fun SummaryStatPill(
     accentColor: androidx.compose.ui.graphics.Color,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, LocalCalendarColors.current.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 16.dp,
+        elevation = 6.dp,
+        accentTint = accentColor,
         modifier = modifier,
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 9.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
@@ -648,23 +652,11 @@ private fun NoteItemCard(
     val category = note.categoryEnum()
     val priority = note.priorityEnum()
 
-    Card(
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (note.completed) {
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
-            } else {
-                MaterialTheme.colorScheme.surface
-            },
-        ),
-        border = BorderStroke(
-            width = 1.dp,
-            color = if (priority == NotePriority.HIGH && !note.completed) {
-                MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
-            } else {
-                ext.cardBorder
-            },
-        ),
+    SpatialGlassCard(
+        cornerRadius = 20.dp,
+        elevation = if (note.completed) 4.dp else 9.dp,
+        accentTint = if (priority == NotePriority.HIGH && !note.completed) MaterialTheme.colorScheme.primary else null,
+        borderTint = if (priority == NotePriority.HIGH && !note.completed) MaterialTheme.colorScheme.primary else null,
         modifier = Modifier
             .fillMaxWidth()
             .testTag("note_card_${note.id}"),

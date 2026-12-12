@@ -82,6 +82,11 @@ import com.example.model.SolarDate
 import com.example.notes.CalendarNote
 import com.example.notes.toDateKey
 import com.example.ui.components.QuickDateJumpDialog
+import com.example.ui.components.SpatialBannerGlassPill
+import com.example.ui.components.SpatialGlassCard
+import com.example.ui.components.SpatialGlassIconContainer
+import com.example.ui.components.SpatialGlassInsetBox
+import com.example.ui.components.SpatialGlassPill
 import com.example.ui.components.ZodiacAnimatedBackdrop
 import com.example.ui.theme.DisplaySerifFontFamily
 import com.example.ui.theme.LocalAdaptiveMetrics
@@ -223,14 +228,12 @@ private fun DailyTopBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, LocalCalendarColors.current.cardBorder),
+        SpatialGlassPill(
+            cornerRadius = 24.dp,
+            elevation = 8.dp,
+            onClick = onPickDateClick,
             modifier = Modifier
                 .weight(1f, fill = false)
-                .clip(RoundedCornerShape(24.dp))
-                .clickable(onClick = onPickDateClick)
                 .testTag("daily_month_year_picker"),
         ) {
             Row(
@@ -262,7 +265,7 @@ private fun DailyTopBar(
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             AnimatedVisibility(visible = !isToday) {
                 FilledTonalButton(
@@ -290,7 +293,7 @@ private fun DailyTopBar(
                 }
             }
 
-            IconButton(
+            SpatialGlassIconContainer(
                 onClick = onOpenWidgetSettings,
                 modifier = Modifier
                     .size(48.dp)
@@ -427,10 +430,9 @@ private fun DayNotesCard(
     onOpenNotesTab: () -> Unit,
 ) {
     val ext = LocalCalendarColors.current
-    Card(
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 22.dp,
+        elevation = 10.dp,
         modifier = Modifier
             .fillMaxWidth()
             .testTag("daily_notes_card"),
@@ -580,11 +582,9 @@ private fun TraditionalCalendarBlockCard(
     val metrics = LocalAdaptiveMetrics.current
     val isRedDay = dayInfo.solarDate.isSunday || dayInfo.hasPublicHoliday
 
-    Card(
-        shape = RoundedCornerShape(26.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    SpatialGlassCard(
+        cornerRadius = 28.dp,
+        elevation = 14.dp,
         modifier = Modifier
             .fillMaxWidth()
             .testTag("calendar_block_card"),
@@ -616,10 +616,9 @@ private fun TraditionalCalendarBlockCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = Color.Black.copy(alpha = 0.36f),
-                            border = BorderStroke(1.dp, ext.gold.copy(alpha = 0.65f)),
+                        SpatialBannerGlassPill(
+                            containerColor = Color.Black.copy(alpha = 0.34f),
+                            borderColor = ext.gold.copy(alpha = 0.72f),
                             modifier = Modifier.weight(1f, fill = false),
                         ) {
                             Text(
@@ -629,24 +628,24 @@ private fun TraditionalCalendarBlockCard(
                                 maxLines = 1,
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
                             )
                         }
 
                         Spacer(modifier = Modifier.weight(1f))
 
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = if (isToday) ext.gold else Color.Black.copy(alpha = 0.36f),
+                        SpatialBannerGlassPill(
+                            containerColor = if (isToday) ext.gold.copy(alpha = 0.94f) else Color.Black.copy(alpha = 0.34f),
+                            borderColor = if (isToday) Color.White.copy(alpha = 0.75f) else Color.White.copy(alpha = 0.38f),
                         ) {
                             Text(
                                 text = if (isToday) "HÔM NAY" else "TUẦN ${dayInfo.weekOfYear}",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = if (isToday) Color(0xFF2B1700) else Color.White.copy(alpha = 0.94f),
+                                color = if (isToday) Color(0xFF2B1700) else Color.White.copy(alpha = 0.96f),
                                 maxLines = 1,
                                 softWrap = false,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
                             )
                         }
                     }
@@ -690,7 +689,7 @@ private fun TraditionalCalendarBlockCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    IconButton(
+                    SpatialGlassIconContainer(
                         onClick = onPrevDay,
                         modifier = Modifier
                             .size(48.dp)
@@ -699,8 +698,8 @@ private fun TraditionalCalendarBlockCard(
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
                             contentDescription = stringResource(R.string.cd_previous_day),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(30.dp),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(28.dp),
                         )
                     }
 
@@ -726,7 +725,7 @@ private fun TraditionalCalendarBlockCard(
                         )
                     }
 
-                    IconButton(
+                    SpatialGlassIconContainer(
                         onClick = onNextDay,
                         modifier = Modifier
                             .size(48.dp)
@@ -735,8 +734,8 @@ private fun TraditionalCalendarBlockCard(
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                             contentDescription = stringResource(R.string.cd_next_day),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(30.dp),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(28.dp),
                         )
                     }
                 }
@@ -791,27 +790,23 @@ private fun TraditionalCalendarBlockCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = if (dayInfo.lunarDate.isMung1 || dayInfo.lunarDate.isRam) {
-                            MaterialTheme.colorScheme.primaryContainer
+                    val lunarHighlight = dayInfo.lunarDate.isMung1 || dayInfo.lunarDate.isRam
+                    SpatialGlassInsetBox(
+                        cornerRadius = 20.dp,
+                        tint = if (lunarHighlight) MaterialTheme.colorScheme.primary else ext.gold,
+                        borderTint = if (lunarHighlight) {
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
                         } else {
-                            ext.goldContainer
+                            ext.gold.copy(alpha = 0.58f)
                         },
-                        border = BorderStroke(
-                            width = 1.dp,
-                            color = if (dayInfo.lunarDate.isMung1 || dayInfo.lunarDate.isRam) {
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
-                            } else {
-                                ext.gold.copy(alpha = 0.5f)
-                            },
-                        ),
                         modifier = Modifier
                             .width(metrics.lunarMedallionWidth)
                             .testTag("daily_lunar_medallion"),
                     ) {
                         Column(
-                            modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 10.dp, horizontal = 6.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
@@ -910,10 +905,11 @@ private fun CanChiRow(
 @Composable
 private fun DayHolidaysCard(holidays: List<HolidayItem>) {
     val ext = LocalCalendarColors.current
-    Card(
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+    SpatialGlassCard(
+        cornerRadius = 22.dp,
+        elevation = 10.dp,
+        accentTint = MaterialTheme.colorScheme.primary,
+        borderTint = MaterialTheme.colorScheme.primary,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
@@ -993,10 +989,10 @@ private fun FolkProverbCard(
     source: String,
 ) {
     val ext = LocalCalendarColors.current
-    Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-        border = BorderStroke(1.dp, ext.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 22.dp,
+        elevation = 8.dp,
+        accentTint = ext.gold,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -1033,10 +1029,10 @@ private fun DayGuidanceCard(dayInfo: CalendarDayInfo) {
     val guidance = dayInfo.dayGuidance
     val isHoangDao = guidance.auspiciousType == DayAuspiciousType.HOANG_DAO
 
-    Card(
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 24.dp,
+        elevation = 10.dp,
+        accentTint = if (isHoangDao) ext.jade else null,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
@@ -1166,13 +1162,14 @@ private fun InfoMiniBox(
     value: String,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+    SpatialGlassInsetBox(
+        cornerRadius = 16.dp,
         modifier = modifier,
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
             Row(
@@ -1216,10 +1213,9 @@ private fun AuspiciousHoursCard(
         if (showAllHours) dayInfo.auspiciousHours else dayInfo.auspiciousHours.filter { it.isAuspicious }
     }
 
-    Card(
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, ext.cardBorder),
+    SpatialGlassCard(
+        cornerRadius = 24.dp,
+        elevation = 10.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
@@ -1268,25 +1264,20 @@ private fun AuspiciousHoursCard(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     rowHours.forEach { hour ->
-                        Surface(
-                            shape = RoundedCornerShape(14.dp),
-                            color = if (hour.isAuspicious) {
-                                ext.jadeContainer.copy(alpha = 0.72f)
+                        SpatialGlassInsetBox(
+                            cornerRadius = 15.dp,
+                            tint = if (hour.isAuspicious) ext.jade else null,
+                            borderTint = if (hour.isAuspicious) {
+                                ext.jade.copy(alpha = 0.48f)
                             } else {
-                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                                null
                             },
-                            border = BorderStroke(
-                                width = 1.dp,
-                                color = if (hour.isAuspicious) {
-                                    ext.jade.copy(alpha = 0.35f)
-                                } else {
-                                    MaterialTheme.colorScheme.outlineVariant
-                                },
-                            ),
                             modifier = Modifier.weight(1f),
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {

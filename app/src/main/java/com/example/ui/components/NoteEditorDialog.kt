@@ -131,6 +131,9 @@ fun NoteEditorDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isSaving) onDismiss() },
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 12.dp,
+        shape = RoundedCornerShape(28.dp),
         title = {
             Text(
                 text = if (editingNote == null) "Thêm ghi chú & nhắc nhở" else "Chỉnh sửa ghi chú",
@@ -185,18 +188,17 @@ fun NoteEditorDialog(
                 )
 
                 // Date Picker Row with Solar + Lunar preview
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                    border = BorderStroke(1.dp, ext.cardBorder),
+                SpatialGlassInsetBox(
+                    cornerRadius = 15.dp,
+                    onClick = { showDatePicker = true },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable { showDatePicker = true }
                         .testTag("note_date_picker_row"),
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
@@ -476,14 +478,14 @@ private fun TimeStepperBox(
     onIncrement: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-        border = BorderStroke(1.dp, LocalCalendarColors.current.cardBorder),
+    SpatialGlassInsetBox(
+        cornerRadius = 15.dp,
         modifier = modifier,
     ) {
         Column(
-            modifier = Modifier.padding(vertical = 6.dp, horizontal = 4.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 6.dp, horizontal = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(

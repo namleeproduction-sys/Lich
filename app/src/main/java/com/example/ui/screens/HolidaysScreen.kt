@@ -1,8 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -29,8 +26,6 @@ import androidx.compose.material.icons.rounded.Celebration
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.EventBusy
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -39,14 +34,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -58,6 +50,11 @@ import com.example.model.HolidayCategory
 import com.example.model.HolidayItem
 import com.example.model.SolarDate
 import com.example.ui.HolidayFilter
+import com.example.ui.components.HolidayAnimatedBackdrop
+import com.example.ui.components.HolidaySceneRegistry
+import com.example.ui.components.SpatialGlassCard
+import com.example.ui.components.SpatialGlassPill
+import com.example.ui.components.spatialGlassTextFieldColors
 import com.example.ui.theme.DisplaySerifFontFamily
 import com.example.ui.theme.LocalAdaptiveMetrics
 import com.example.ui.theme.LocalCalendarColors
@@ -111,10 +108,9 @@ fun HolidaysScreen(
                         )
                     }
 
-                    Surface(
-                        shape = RoundedCornerShape(22.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, ext.cardBorder),
+                    SpatialGlassPill(
+                        cornerRadius = 24.dp,
+                        elevation = 8.dp,
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconButton(
@@ -181,7 +177,8 @@ fun HolidaysScreen(
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = spatialGlassTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("holidays_search_input"),
@@ -210,10 +207,9 @@ fun HolidaysScreen(
             // Empty State
             if (holidays.isEmpty()) {
                 item {
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, ext.cardBorder),
+                    SpatialGlassCard(
+                        cornerRadius = 22.dp,
+                        elevation = 8.dp,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(
@@ -270,37 +266,25 @@ private fun UpcomingHolidayBanner(
         else -> "Còn $daysLeft ngày"
     }
     val ext = LocalCalendarColors.current
+    val sceneSpec = remember(holiday.id) { HolidaySceneRegistry.resolve(holiday) }
 
-    Card(
-        shape = RoundedCornerShape(24.dp),
+    SpatialGlassCard(
+        cornerRadius = 26.dp,
+        elevation = 14.dp,
+        borderTint = sceneSpec.accentPrimary,
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .clickable(onClick = onClick)
             .testTag("upcoming_holiday_banner"),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(142.dp),
+                .height(152.dp),
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.img_vietnam_lotus_banner_1796808514327),
-                contentDescription = stringResource(R.string.cd_lotus_banner),
-                contentScale = ContentScale.Crop,
+            HolidayAnimatedBackdrop(
+                holiday = holiday,
                 modifier = Modifier.fillMaxSize(),
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(
-                                Color.Black.copy(alpha = 0.72f),
-                                Color.Black.copy(alpha = 0.42f),
-                            )
-                        )
-                    )
             )
 
             Row(
@@ -402,21 +386,14 @@ private fun HolidayListCard(
         else -> "Đã qua"
     }
 
-    Card(
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(
-            width = 1.dp,
-            color = if (holiday.isPublicHoliday) {
-                MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
-            } else {
-                ext.cardBorder
-            },
-        ),
+    SpatialGlassCard(
+        cornerRadius = 22.dp,
+        elevation = 9.dp,
+        accentTint = if (holiday.isPublicHoliday) MaterialTheme.colorScheme.primary else null,
+        borderTint = if (holiday.isPublicHoliday) MaterialTheme.colorScheme.primary else null,
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .clickable(onClick = onClick)
             .testTag("holiday_card_${holiday.id}"),
     ) {
         Row(

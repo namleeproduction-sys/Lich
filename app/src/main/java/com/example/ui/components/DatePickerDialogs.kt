@@ -67,6 +67,9 @@ fun QuickDateJumpDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 12.dp,
+        shape = RoundedCornerShape(28.dp),
         title = {
             Text(
                 text = "Đi tới ngày bất kỳ",
@@ -150,13 +153,14 @@ fun QuickDateJumpDialog(
                 }
 
                 // Live lunar preview pill
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
+                SpatialGlassInsetBox(
+                    cornerRadius = 14.dp,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(
@@ -204,6 +208,9 @@ fun MonthYearJumpDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 12.dp,
+        shape = RoundedCornerShape(28.dp),
         title = {
             Text(
                 text = "Chọn tháng và năm",
@@ -296,14 +303,14 @@ fun NumberStepperBox(
     modifier: Modifier = Modifier,
     testTagPrefix: String = "stepper",
 ) {
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    SpatialGlassInsetBox(
+        cornerRadius = 15.dp,
         modifier = modifier,
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(

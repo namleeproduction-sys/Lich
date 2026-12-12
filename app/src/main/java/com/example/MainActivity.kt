@@ -31,8 +31,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -48,6 +50,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -73,6 +79,7 @@ import com.example.ui.CalendarTab
 import com.example.ui.CalendarViewModel
 import com.example.ui.components.AppUpdateAvailableDialog
 import com.example.ui.components.NoteEditorDialog
+import com.example.ui.components.SpatialGlassBackdrop
 import com.example.ui.screens.DailyCalendarScreen
 import com.example.ui.screens.HolidaysScreen
 import com.example.ui.screens.MonthlyCalendarScreen
@@ -81,6 +88,7 @@ import com.example.ui.screens.NotesRemindersScreen
 import com.example.ui.screens.UtilitiesScreen
 import com.example.ui.theme.LichVanNienTheme
 import com.example.ui.theme.LocalAdaptiveMetrics
+import com.example.ui.theme.LocalCalendarColors
 import com.example.ui.theme.computeAdaptiveMetrics
 import com.example.update.AppReleaseInfo
 import com.example.update.AppUpdateManager
@@ -435,89 +443,139 @@ private fun LichVanNienScaffold(
         viewModel.selectTab(CalendarTab.DAILY)
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val adaptiveMetrics = remember(maxWidth, maxHeight) {
-            computeAdaptiveMetrics(maxWidth = maxWidth, maxHeight = maxHeight)
-        }
+    val ext = LocalCalendarColors.current
 
-        CompositionLocalProvider(LocalAdaptiveMetrics provides adaptiveMetrics) {
-            Scaffold(
-                modifier = Modifier.fillMaxSize(),
-                containerColor = MaterialTheme.colorScheme.background,
-                contentWindowInsets = WindowInsets.safeDrawing,
-                snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-                bottomBar = {
-                    if (!adaptiveMetrics.useNavigationRail) {
-                        NavigationBar(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            tonalElevation = 2.dp,
-                        ) {
-                            NAV_ITEMS.forEach { item ->
-                                val selected = uiState.activeTab == item.tab
-                                val label = stringResource(item.labelRes)
-                                NavigationBarItem(
-                                    selected = selected,
-                                    onClick = { viewModel.selectTab(item.tab) },
-                                    icon = {
-                                        NavTabIcon(
-                                            item = item,
-                                            selected = selected,
-                                            label = label,
-                                            badgeCount = if (item.tab == CalendarTab.NOTES) todayPendingBadgeCount else 0,
-                                        )
-                                    },
-                                    label = {
-                                        Text(
-                                            text = label,
-                                            maxLines = 1,
-                                            softWrap = false,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    },
-                                    modifier = Modifier.testTag(item.testTag),
-                                )
+    SpatialGlassBackdrop(
+        accentChiIndex = uiState.selectedDayInfo.dayChiIndex,
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val adaptiveMetrics = remember(maxWidth, maxHeight) {
+                computeAdaptiveMetrics(maxWidth = maxWidth, maxHeight = maxHeight)
+            }
+
+            CompositionLocalProvider(LocalAdaptiveMetrics provides adaptiveMetrics) {
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    containerColor = Color.Transparent,
+                    contentWindowInsets = WindowInsets.safeDrawing,
+                    snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                    bottomBar = {
+                        if (!adaptiveMetrics.useNavigationRail) {
+                            NavigationBar(
+                                containerColor = ext.navGlassBg,
+                                tonalElevation = 0.dp,
+                                modifier = Modifier.drawBehind {
+                                    // Top specular 3D glass rim hairline
+                                    drawLine(
+                                        brush = Brush.horizontalGradient(
+                                            colors = listOf(
+                                                ext.navGlassBorder.copy(alpha = 0.25f),
+                                                ext.navGlassBorder,
+                                                ext.navGlassBorder.copy(alpha = 0.25f),
+                                            ),
+                                        ),
+                                        start = Offset(0f, 0f),
+                                        end = Offset(size.width, 0f),
+                                        strokeWidth = 1.25.dp.toPx(),
+                                    )
+                                },
+                            ) {
+                                NAV_ITEMS.forEach { item ->
+                                    val selected = uiState.activeTab == item.tab
+                                    val label = stringResource(item.labelRes)
+                                    NavigationBarItem(
+                                        selected = selected,
+                                        onClick = { viewModel.selectTab(item.tab) },
+                                        colors = NavigationBarItemDefaults.colors(
+                                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                                            indicatorColor = ext.navIndicatorBg,
+                                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        ),
+                                        icon = {
+                                            NavTabIcon(
+                                                item = item,
+                                                selected = selected,
+                                                label = label,
+                                                badgeCount = if (item.tab == CalendarTab.NOTES) todayPendingBadgeCount else 0,
+                                            )
+                                        },
+                                        label = {
+                                            Text(
+                                                text = label,
+                                                maxLines = 1,
+                                                softWrap = false,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        },
+                                        modifier = Modifier.testTag(item.testTag),
+                                    )
+                                }
                             }
                         }
-                    }
-                },
-            ) { innerPadding ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-                ) {
-                    if (adaptiveMetrics.useNavigationRail) {
-                        NavigationRail(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            modifier = Modifier.fillMaxHeight(),
-                        ) {
-                            NAV_ITEMS.forEach { item ->
-                                val selected = uiState.activeTab == item.tab
-                                val label = stringResource(item.labelRes)
-                                NavigationRailItem(
-                                    selected = selected,
-                                    onClick = { viewModel.selectTab(item.tab) },
-                                    icon = {
-                                        NavTabIcon(
-                                            item = item,
-                                            selected = selected,
-                                            label = label,
-                                            badgeCount = if (item.tab == CalendarTab.NOTES) todayPendingBadgeCount else 0,
+                    },
+                ) { innerPadding ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                    ) {
+                        if (adaptiveMetrics.useNavigationRail) {
+                            NavigationRail(
+                                containerColor = ext.navGlassBg,
+                                modifier = Modifier
+                                    .fillMaxHeight()
+                                    .drawBehind {
+                                        drawLine(
+                                            brush = Brush.verticalGradient(
+                                                colors = listOf(
+                                                    ext.navGlassBorder.copy(alpha = 0.25f),
+                                                    ext.navGlassBorder,
+                                                    ext.navGlassBorder.copy(alpha = 0.25f),
+                                                ),
+                                            ),
+                                            start = Offset(size.width, 0f),
+                                            end = Offset(size.width, size.height),
+                                            strokeWidth = 1.25.dp.toPx(),
                                         )
                                     },
-                                    label = {
-                                        Text(
-                                            text = label,
-                                            maxLines = 1,
-                                            softWrap = false,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    },
-                                    modifier = Modifier.testTag(item.testTag),
-                                )
+                            ) {
+                                NAV_ITEMS.forEach { item ->
+                                    val selected = uiState.activeTab == item.tab
+                                    val label = stringResource(item.labelRes)
+                                    NavigationRailItem(
+                                        selected = selected,
+                                        onClick = { viewModel.selectTab(item.tab) },
+                                        colors = NavigationRailItemDefaults.colors(
+                                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                                            indicatorColor = ext.navIndicatorBg,
+                                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        ),
+                                        icon = {
+                                            NavTabIcon(
+                                                item = item,
+                                                selected = selected,
+                                                label = label,
+                                                badgeCount = if (item.tab == CalendarTab.NOTES) todayPendingBadgeCount else 0,
+                                            )
+                                        },
+                                        label = {
+                                            Text(
+                                                text = label,
+                                                maxLines = 1,
+                                                softWrap = false,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        },
+                                        modifier = Modifier.testTag(item.testTag),
+                                    )
+                                }
                             }
                         }
-                    }
 
                     Box(modifier = Modifier.fillMaxSize()) {
                         when (uiState.activeTab) {
@@ -601,6 +659,7 @@ private fun LichVanNienScaffold(
                                 },
                             )
                         }
+                    }
                     }
                 }
             }
