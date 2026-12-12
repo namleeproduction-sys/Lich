@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "CalendarNote": {
+      "title": "CalendarNote",
+      "description": "A personal note, task, or event reminder anchored to a specific calendar date in Lịch Vạn Niên.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the note owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short title of the note or task reminder (1-120 chars)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Optional detailed note description (0-2000 chars)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Gregorian calendar date in YYYY-MM-DD format."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["NOTE", "TASK", "EVENT"],
+          "description": "Entry classification: personal note, actionable task, or event."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "NORMAL", "HIGH"],
+          "description": "Priority level for sorting and visual badge."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task or reminder is marked completed."
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether a local device reminder notification is scheduled."
+        },
+        "reminderHour": {
+          "type": "integer",
+          "description": "Hour of day (0-23) for the reminder notification."
+        },
+        "reminderMinute": {
+          "type": "integer",
+          "description": "Minute of hour (0-59) for the reminder notification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the note was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the note was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "content",
+        "dateKey",
+        "category",
+        "priority",
+        "completed",
+        "reminderEnabled",
+        "reminderHour",
+        "reminderMinute",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/calendarNotes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/CalendarNote"
+      },
+      "description": "Private per-user collection of calendar notes and task reminders, readable and writable only by the owning authenticated user."
+    }
+  }
+}

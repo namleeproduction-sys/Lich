@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_compact_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_lacquer"
+    android:clipToOutline="true">
+
+    <!-- Opaque base frame eliminates dark dips during ViewFlipper crossfades -->
+    <ImageView
+        android:id="@+id/widget_compact_bg_base"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_widget_z08_f0" />
+
+    <!-- Smooth 8-frame living zodiac character animation -->
+    <ViewFlipper
+        android:id="@+id/widget_compact_zodiac_flipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:autoStart="true"
+        android:flipInterval="550"
+        android:inAnimation="@android:anim/fade_in"
+        android:outAnimation="@android:anim/fade_out">
+
+        <ImageView
+            android:id="@+id/widget_compact_bg_frame_0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_widget_z08_f0" />
+
+        <ImageView
+            android:id="@+id/widget_compact_bg_frame_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_widget_z08_f1" />
+
+        <ImageView
+            android:id="@+id/widget_compact_bg_frame_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_widget_z08_f2" />
+
+        <ImageView
+            android:id="@+id/widget_compact_bg_frame_3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_widget_z08_f3" />
+
+        <ImageView
+            android:id="@+id/widget_compact_bg_frame_4"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_widget_z08_f4" />
+
+        <ImageView
+            android:id="@+id/widget_compact_bg_frame_5"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_widget_z08_f5" />
+
+        <ImageView
+            android:id="@+id/widget_compact_bg_frame_6"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_widget_z08_f6" />
+
+        <ImageView
+            android:id="@+id/widget_compact_bg_frame_7"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_widget_z08_f7" />
+    </ViewFlipper>
+
+    <!-- Native 60 FPS continuous celestial sunbeam & golden stardust motion layer -->
+    <ProgressBar
+        android:id="@+id/widget_compact_celestial_motion"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/widget_anim_celestial_glow"
+        android:indeterminateDuration="16000" />
+
+    <!-- Soft vertical lacquer scrim for crisp legibility -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_bg_compact_scrim" />
+
+    <!-- Foreground Compact Date Block -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <TextView
+            android:id="@+id/widget_compact_month_year"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:shadowColor="#99000000"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:text="THÁNG 12 • 2026"
+            android:textColor="#FFE5A3"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_compact_solar_day"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="serif"
+            android:includeFontPadding="false"
+            android:shadowColor="#B3000000"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:text="12"
+            android:textColor="#FFFFFF"
+            android:textSize="42sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_compact_weekday"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:shadowColor="#99000000"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:text="Thứ Bảy"
+            android:textColor="#F7ECE4"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_compact_lunar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/widget_badge_gold"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:text="4/11 ÂL • Canh Thân (Khỉ)"
+            android:textColor="#2B1700"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

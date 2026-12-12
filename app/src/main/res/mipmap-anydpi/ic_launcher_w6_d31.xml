@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_launcher_background_rounded" />
+    <item android:drawable="@drawable/ic_weekday_6" />
+    <item android:drawable="@drawable/ic_day_num_31" />
+</layer-list>

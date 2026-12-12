@@ -1,0 +1,6 @@
+{
+  "name": "Lịch",
+  "description": "Ứng dụng Lịch Việt Nam vô hạn với âm lịch chuẩn xác theo múi giờ Việt Nam, ghi chú công việc và nhắc nhở, đầy đủ ngày lễ Việt Nam và quốc tế, đổi ngày dương âm, giờ hoàng đạo và widget màn hình chính.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

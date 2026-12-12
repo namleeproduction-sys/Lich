@@ -1,0 +1,113 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny everything unless explicitly granted below.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidNote(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'title',
+          'content',
+          'dateKey',
+          'category',
+          'priority',
+          'completed',
+          'reminderEnabled',
+          'reminderHour',
+          'reminderMinute',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId',
+          'title',
+          'content',
+          'dateKey',
+          'category',
+          'priority',
+          'completed',
+          'reminderEnabled',
+          'reminderHour',
+          'reminderMinute',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.userId is string &&
+        data.userId == userId &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 120 &&
+        data.content is string &&
+        data.content.size() <= 2000 &&
+        data.dateKey is string &&
+        data.dateKey.size() == 10 &&
+        data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.category in ['NOTE', 'TASK', 'EVENT'] &&
+        data.priority in ['LOW', 'NORMAL', 'HIGH'] &&
+        data.completed is bool &&
+        data.reminderEnabled is bool &&
+        data.reminderHour is int &&
+        data.reminderHour >= 0 &&
+        data.reminderHour <= 23 &&
+        data.reminderMinute is int &&
+        data.reminderMinute >= 0 &&
+        data.reminderMinute <= 59 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/calendarNotes/{noteId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(noteId);
+      allow create: if isOwner(userId) &&
+        isValidId(noteId) &&
+        isValidNote(incoming(), userId);
+      allow update: if isOwner(userId) &&
+        isValidId(noteId) &&
+        isValidNote(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'content',
+          'dateKey',
+          'category',
+          'priority',
+          'completed',
+          'reminderEnabled',
+          'reminderHour',
+          'reminderMinute',
+          'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) && isValidId(noteId);
+    }
+  }
+}

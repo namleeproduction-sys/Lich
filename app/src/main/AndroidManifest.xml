@@ -1,0 +1,3114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.MyApplication" />
+
+        <!-- Dynamic Real-Time Weekday (0..6) x Day-of-Month (01..31) Launcher Aliases -->
+        <activity-alias
+            android:name=".CalendarLauncherW0D01"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d01"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d01"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D02"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d02"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d02"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D03"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d03"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d03"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D04"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d04"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d04"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D05"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d05"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d05"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D06"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d06"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d06"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D07"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d07"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d07"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D08"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d08"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d08"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D09"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d09"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d09"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d10"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D11"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d11"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d11"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D12"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d12"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d12"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D13"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d13"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d13"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D14"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d14"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d14"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D15"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d15"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d15"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D16"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d16"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d16"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D17"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d17"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d17"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D18"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d18"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d18"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D19"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d19"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d19"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D20"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d20"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d20"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D21"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d21"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d21"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D22"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d22"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d22"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D23"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d23"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d23"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D24"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d24"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d24"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D25"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d25"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d25"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D26"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d26"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d26"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D27"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d27"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d27"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D28"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d28"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d28"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D29"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d29"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d29"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D30"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d30"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d30"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW0D31"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w0_d31"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w0_d31"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D01"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d01"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d01"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D02"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d02"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d02"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D03"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d03"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d03"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D04"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d04"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d04"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D05"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d05"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d05"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D06"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d06"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d06"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D07"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d07"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d07"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D08"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d08"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d08"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D09"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d09"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d09"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d10"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D11"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d11"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d11"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D12"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d12"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d12"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D13"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d13"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d13"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D14"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d14"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d14"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D15"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d15"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d15"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D16"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d16"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d16"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D17"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d17"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d17"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D18"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d18"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d18"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D19"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d19"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d19"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D20"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d20"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d20"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D21"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d21"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d21"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D22"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d22"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d22"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D23"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d23"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d23"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D24"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d24"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d24"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D25"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d25"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d25"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D26"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d26"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d26"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D27"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d27"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d27"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D28"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d28"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d28"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D29"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d29"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d29"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D30"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d30"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d30"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW1D31"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w1_d31"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w1_d31"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D01"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d01"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d01"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D02"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d02"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d02"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D03"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d03"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d03"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D04"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d04"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d04"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D05"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d05"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d05"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D06"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d06"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d06"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D07"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d07"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d07"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D08"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d08"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d08"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D09"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d09"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d09"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d10"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D11"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d11"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d11"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D12"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d12"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d12"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D13"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d13"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d13"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D14"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d14"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d14"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D15"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d15"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d15"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D16"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d16"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d16"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D17"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d17"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d17"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D18"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d18"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d18"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D19"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d19"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d19"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D20"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d20"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d20"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D21"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d21"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d21"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D22"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d22"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d22"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D23"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d23"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d23"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D24"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d24"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d24"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D25"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d25"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d25"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D26"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d26"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d26"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D27"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d27"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d27"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D28"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d28"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d28"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D29"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d29"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d29"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D30"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d30"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d30"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW2D31"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w2_d31"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w2_d31"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D01"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d01"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d01"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D02"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d02"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d02"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D03"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d03"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d03"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D04"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d04"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d04"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D05"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d05"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d05"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D06"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d06"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d06"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D07"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d07"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d07"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D08"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d08"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d08"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D09"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d09"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d09"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d10"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D11"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d11"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d11"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D12"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d12"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d12"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D13"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d13"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d13"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D14"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d14"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d14"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D15"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d15"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d15"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D16"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d16"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d16"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D17"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d17"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d17"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D18"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d18"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d18"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D19"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d19"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d19"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D20"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d20"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d20"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D21"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d21"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d21"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D22"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d22"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d22"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D23"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d23"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d23"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D24"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d24"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d24"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D25"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d25"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d25"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D26"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d26"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d26"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D27"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d27"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d27"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D28"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d28"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d28"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D29"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d29"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d29"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D30"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d30"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d30"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW3D31"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w3_d31"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w3_d31"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D01"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d01"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d01"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D02"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d02"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d02"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D03"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d03"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d03"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D04"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d04"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d04"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D05"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d05"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d05"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D06"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d06"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d06"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D07"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d07"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d07"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D08"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d08"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d08"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D09"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d09"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d09"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D10"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d10"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D11"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d11"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d11"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D12"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d12"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d12"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D13"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d13"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d13"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D14"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d14"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d14"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D15"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d15"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d15"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D16"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d16"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d16"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D17"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d17"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d17"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D18"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d18"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d18"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D19"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d19"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d19"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D20"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d20"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d20"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D21"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d21"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d21"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D22"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d22"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d22"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D23"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d23"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d23"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D24"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d24"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d24"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D25"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d25"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d25"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D26"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d26"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d26"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D27"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d27"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d27"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D28"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d28"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d28"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D29"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d29"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d29"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D30"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d30"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d30"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW4D31"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w4_d31"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w4_d31"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D01"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d01"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d01"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D02"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d02"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d02"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D03"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d03"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d03"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D04"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d04"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d04"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D05"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d05"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d05"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D06"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d06"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d06"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D07"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d07"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d07"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D08"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d08"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d08"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D09"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d09"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d09"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d10"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D11"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d11"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d11"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D12"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d12"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d12"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D13"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d13"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d13"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D14"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d14"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d14"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D15"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d15"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d15"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D16"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d16"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d16"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D17"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d17"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d17"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D18"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d18"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d18"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D19"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d19"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d19"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D20"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d20"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d20"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D21"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d21"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d21"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D22"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d22"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d22"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D23"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d23"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d23"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D24"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d24"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d24"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D25"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d25"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d25"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D26"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d26"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d26"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D27"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d27"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d27"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D28"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d28"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d28"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D29"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d29"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d29"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D30"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d30"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d30"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW5D31"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w5_d31"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w5_d31"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D01"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d01"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d01"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D02"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d02"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d02"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D03"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d03"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d03"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D04"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d04"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d04"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D05"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d05"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d05"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D06"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d06"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d06"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D07"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d07"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d07"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D08"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d08"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d08"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D09"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d09"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d09"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d10"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D11"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d11"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d11"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D12"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d12"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d12"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D13"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d13"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d13"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D14"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d14"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d14"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D15"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d15"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d15"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D16"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d16"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d16"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D17"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d17"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d17"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D18"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d18"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d18"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D19"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d19"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d19"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D20"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d20"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d20"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D21"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d21"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d21"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D22"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d22"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d22"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D23"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d23"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d23"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D24"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d24"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d24"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D25"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d25"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d25"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D26"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d26"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d26"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D27"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d27"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d27"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D28"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d28"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d28"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D29"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d29"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d29"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D30"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d30"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d30"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".CalendarLauncherW6D31"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_w6_d31"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_w6_d31"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Dynamic Icon Automatic Date/Time Refresh Receiver -->
+        <receiver
+            android:name=".icon.DynamicIconUpdateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 4x2 Full Vietnamese Perpetual Calendar Home Screen Widget -->
+        <receiver
+            android:name=".widget.CalendarWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_full_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_calendar_full_info" />
+        </receiver>
+
+        <!-- 2x2 Compact Vietnamese Lunar & Solar Home Screen Widget -->
+        <receiver
+            android:name=".widget.CompactCalendarWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_compact_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_calendar_compact_info" />
+        </receiver>
+
+        <!-- Local Task & Note Reminder Notification Receiver -->
+        <receiver
+            android:name=".reminder.ReminderAlarmReceiver"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Subtle golden lacquer sunbeams rotating smoothly at 60fps inside launcher widget -->
+    <path
+        android:fillColor="#1FFFE59E"
+        android:pathData="M120,120 L108,0 L132,0 Z" />
+    <path
+        android:fillColor="#17FFE59E"
+        android:pathData="M120,120 L216,32 L232,52 Z" />
+    <path
+        android:fillColor="#1FFFE59E"
+        android:pathData="M120,120 L240,108 L240,132 Z" />
+    <path
+        android:fillColor="#17FFE59E"
+        android:pathData="M120,120 L208,216 L188,232 Z" />
+    <path
+        android:fillColor="#1FFFE59E"
+        android:pathData="M120,120 L132,240 L108,240 Z" />
+    <path
+        android:fillColor="#17FFE59E"
+        android:pathData="M120,120 L24,208 L8,188 Z" />
+    <path
+        android:fillColor="#1FFFE59E"
+        android:pathData="M120,120 L0,132 L0,108 Z" />
+    <path
+        android:fillColor="#17FFE59E"
+        android:pathData="M120,120 L32,24 L52,8 Z" />
+</vector>
